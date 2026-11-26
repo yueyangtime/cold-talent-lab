@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>冷门天赋鉴定所</title>
+<style>
+:root{
+  --bg:#FFF8F3;
+  --surface:#FFFFFF;
+  --ink:#2B2320;
+  --ink-2:#6B5B53;
+  --ink-3:#9B8A80;
+  --line:#EADFD8;
+  --accent:#D85A30;
+  --accent-soft:#FCE9E0;
+  --teal:#0F6E56;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:28px 20px 56px}
+.hidden{display:none!important}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:500;margin:0 0 12px}
+h1{font-size:34px;line-height:1.25;margin:0 0 10px;font-weight:500;letter-spacing:-.02em}
+h2{font-size:24px;line-height:1.35;margin:0 0 10px;font-weight:500}
+h3{font-size:15px;line-height:1.5;margin:0 0 8px;font-weight:500}
+p{font-size:14px;line-height:1.75;margin:0 0 12px;color:var(--ink-2)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.chip{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);border:1px solid #F3D4C7}
+.chip.alt{background:#E1F5EE;color:var(--teal);border-color:#BFDED2}
+.btn{display:block;width:100%;padding:15px 18px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-size:15px;font-weight:500;cursor:pointer;text-align:center;transition:opacity .15s,transform .15s}
+.btn:active{transform:scale(.985)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.soft{background:var(--accent-soft);color:var(--accent);border-color:#F3D4C7}
+.btn + .btn{margin-top:10px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+summary{font-size:13px;color:var(--ink-2);cursor:pointer;outline:none}
+details .detail-body{margin-top:14px}
+.dim-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;font-size:13px;line-height:1.6;color:var(--ink-2)}
+.dim-dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:0 0 auto}
+.dim-row b{color:var(--ink);font-weight:500}
+.disclaimer{font-size:12px;color:var(--ink-3);line-height:1.6;margin-top:16px}
+.progress-head{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);margin-bottom:10px}
+.progress-track{height:5px;border-radius:99px;background:#F1E8E2;overflow:hidden;margin-bottom:22px}
+.progress-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.q-num{font-size:12px;color:var(--accent);font-weight:500;margin-bottom:10px}
+.q-text{font-size:19px;line-height:1.6;font-weight:500;margin:0 0 22px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;line-height:1.6;cursor:pointer;font-family:inherit;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt:active{background:var(--accent-soft)}
+.nav{display:flex;gap:10px;margin-top:22px}
+.nav .btn{margin:0}
+.nav .btn{flex:1}
+.result-head{text-align:center;padding:8px 0 18px}
+.result-badge{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--accent);border:1px solid #F3D4C7;background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.result-name{font-size:32px;font-weight:500;margin:0 0 8px;line-height:1.25}
+.result-tag{font-size:14px;color:var(--ink-2);line-height:1.7;margin:0}
+.density{margin:22px 0 6px}
+.density-top{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--ink-3)}
+.density-top strong{font-size:28px;color:var(--accent);font-weight:500}
+.density-track{height:9px;background:#F1E8E2;border-radius:99px;overflow:hidden;margin-top:8px}
+.density-fill{height:100%;background:var(--accent);border-radius:99px;width:0;transition:width .8s ease}
+.dual{margin:16px 0;padding:12px 14px;border-radius:12px;background:#E1F5EE;border:1px solid #BFDED2;font-size:13px;line-height:1.6;color:var(--teal)}
+.section-title{font-size:12px;letter-spacing:.14em;color:var(--ink-3);margin:26px 0 12px;font-weight:500}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:13px}
+.bar-label{width:88px;flex:0 0 auto;color:var(--ink-2)}
+.bar-track{flex:1;height:7px;background:#F1E8E2;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;width:0;transition:width .8s ease}
+.bar-val{width:34px;text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare > div{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff}
+.compare span{display:block;font-size:11px;color:var(--ink-3);margin-bottom:7px}
+.compare p{font-size:13px;margin:0;line-height:1.65;color:var(--ink)}
+.principle{background:#FFF1EA;border:1px solid #F3D4C7;border-radius:12px;padding:16px}
+.principle h4{font-size:14px;margin:0 0 10px;font-weight:500;color:var(--accent)}
+.principle p{font-size:13px;line-height:1.75;margin:0;color:var(--ink-2)}
+.usage{margin:0;padding-left:18px}
+.usage li{font-size:13px;line-height:1.7;margin-bottom:8px;color:var(--ink-2)}
+.share-box{background:#FBF4EF;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+.actions .btn{margin:0}
+.actions .btn.full{grid-column:1/-1}
+.input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-family:inherit;outline:none;letter-spacing:.04em}
+.input:focus{border-color:var(--accent)}
+.input::placeholder{color:var(--ink-3);letter-spacing:0}
+.error{margin:10px 0 0;font-size:13px;color:#A32D2D;line-height:1.6}
+.hint{font-size:12px;color:var(--ink-3);line-height:1.6;margin:12px 0 0}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.admin-grid .btn{margin:0}
+.admin-list{margin-top:16px;max-height:340px;overflow:auto;border-top:1px solid var(--line)}
+.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admin-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink)}
+.admin-meta{color:var(--ink-3);font-size:12px;white-space:nowrap}
+.admin-mini{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12px;cursor:pointer;font-family:inherit}
+.modal-actions{display:flex;gap:10px;margin-top:12px}
+.modal-actions .btn{margin:0}
+@media (max-width:380px){
+  .wrap{padding:20px 14px 40px}
+  h1{font-size:29px}
+  .result-name{font-size:27px}
+  .compare{grid-template-columns:1fr}
+  .actions{grid-template-columns:1fr}
+  .bar-label{width:76px}
+  .admin-grid{grid-template-columns:1fr}
+}
+.modal{position:fixed;inset:0;background:rgba(43,35,32,.72);display:flex;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal-inner{background:#fff;border-radius:16px;padding:14px;max-width:420px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.modal-inner img{width:100%;display:block;border-radius:10px}
+.modal-inner p{font-size:12px;margin:12px 0 10px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:rgba(43,35,32,.92);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.foot-note{text-align:center;font-size:11px;color:var(--ink-3);margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section id="gate">
+    <div class="card">
+      <p class="eyebrow">COLD TALENT LAB</p>
+      <h1>冷门天赋鉴定所</h1>
+      <p>不测你会什么，测你那些「说不上来厉害，但少了还真不行」的本事。</p>
+      <div class="meta">
+        <span class="chip">32 道情境题</span>
+        <span class="chip alt">8 个维度</span>
+        <span class="chip alt">约 3 分钟</span>
+      </div>
+      <input class="input" id="codeInput" placeholder="请输入测试密码，如 CT-ABCD1234-WXYZ" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="error hidden" id="gateError"></div>
+      <button class="btn" id="unlockBtn" style="margin-top:12px">开始测试</button>
+      <p class="hint" id="gateUsage">每个密码可完成 3 次测评，次数在本机记录。</p>
+      <details>
+        <summary>这个测试依据什么？先看清楚再测</summary>
+        <div class="detail-body">
+          <p>本测试采用 8 个维度、32 道中国日常情境题。每道题的四个选项分别指向四个不同维度，8 个维度在 32 道题中均衡出现，单维度共 16 次计分机会，分布比常见的 8–12 题趣味测试更稳定。题目与结果文案均基于公开理论框架预先编写，按得分拼装生成，不是由 AI 现场即兴解读。</p>
+          <div class="dim-row"><span class="dim-dot" style="background:#D85A30"></span><div><b>场景翻译官</b>：语言智能、叙事加工</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#BA7517"></span><div><b>隐形秩序控</b>：尽责性、认知负荷理论、自我调节</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#D4537E"></span><div><b>气氛测谎仪</b>：情绪智力、情绪粒度</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#0F6E56"></span><div><b>救场特种兵</b>：实践智力、认知灵活性</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#7F77DD"></span><div><b>脑内造梦厂</b>：视觉空间智能、心理意象</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#185FA5"></span><div><b>人情档案馆</b>：社会智力、情节记忆</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#993C1D"></span><div><b>人间反问机</b>：批判性思维、认知反思</div></div>
+          <div class="dim-row"><span class="dim-dot" style="background:#639922"></span><div><b>社交打火机</b>：外向性、幽默、社会促进</div></div>
+          <p class="disclaimer">这是一个趣味自我探索工具，不是标准化心理测量，也不是职业诊断工具。结果仅用于娱乐与自我观察，请勿用于招聘、选拔或医疗判断。</p>
+        </div>
+      </details>
+    </div>
+    <div class="foot-note">凭第一感觉选，别想太久。<br>想太久测出来的是「理想中的自己」。</div>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="progress-head"><span>冷门天赋鉴定中</span><span id="progressText">1 / 32</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="card">
+      <div class="q-num" id="qNum">第 01 题</div>
+      <p class="q-text" id="qText"></p>
+      <div class="options" id="options"></div>
+      <div class="nav">
+        <button class="btn ghost" id="backBtn">上一题</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="hidden">
+    <div class="card">
+      <div class="result-head">
+        <span class="result-badge">鉴定结果</span>
+        <h2 class="result-name" id="rName"></h2>
+        <p class="result-tag" id="rTag"></p>
+      </div>
+
+      <div class="density">
+        <div class="density-top"><span>天赋浓度</span><strong id="densityVal">0%</strong></div>
+        <div class="density-track"><div class="density-fill" id="densityFill"></div></div>
+      </div>
+
+      <div class="dual hidden" id="dualBox"></div>
+
+      <div class="section-title">你的天赋分布</div>
+      <div id="bars"></div>
+
+      <div class="section-title">别人以为你 / 其实你是</div>
+      <div class="compare">
+        <div><span>别人以为</span><p id="rOthers"></p></div>
+        <div><span>其实你是</span><p id="rActually"></p></div>
+      </div>
+
+      <div class="section-title">原理小卡片 · 你能学到的东西</div>
+      <div class="principle">
+        <h4 id="rPrincipleTitle"></h4>
+        <p id="rPrincipleText"></p>
+      </div>
+
+      <div class="section-title">把冷门天赋用起来</div>
+      <ul class="usage" id="rUsage"></ul>
+
+      <div class="section-title">隐藏短板</div>
+      <p id="rBlindspot"></p>
+
+      <div class="section-title">一键复制的分享文案</div>
+      <div class="share-box" id="shareText"></div>
+
+      <div class="actions">
+        <button class="btn full" id="posterBtn">保存结果长图</button>
+        <button class="btn soft" id="copyLinkBtn">复制结果链接</button>
+        <button class="btn soft" id="copyBtn">复制分享文案</button>
+        <button class="btn ghost" id="reviewBtn">好评有礼</button>
+        <button class="btn ghost full" id="restartBtn">再测一次</button>
+      </div>
+      <p class="disclaimer" style="margin-top:18px">趣味自我探索工具，非心理诊断。结果由预设文案按得分拼装，不代表能力高低。</p>
+    </div>
+  </section>
+
+  <section id="admin" class="hidden">
+    <div class="card">
+      <p class="eyebrow">ADMIN CONSOLE</p>
+      <h2>密码管理后台</h2>
+      <p>批量生成密码并导出，发给购买用户即可。密码格式可离线校验，使用次数在本机记录。</p>
+      <input class="input" id="adminPass" type="password" placeholder="请输入管理员密码" autocomplete="off">
+      <button class="btn" id="adminLoginBtn" style="margin-top:12px">进入管理</button>
+      <div id="adminPanel" class="hidden">
+        <div class="section-title">批量生成</div>
+        <div class="admin-grid">
+          <button class="btn soft" data-gen="10">生成 10 个</button>
+          <button class="btn soft" data-gen="50">生成 50 个</button>
+          <button class="btn soft" data-gen="100">生成 100 个</button>
+          <button class="btn soft" data-gen="500">生成 500 个</button>
+        </div>
+        <div class="admin-grid">
+          <button class="btn" id="exportTxtBtn">导出 TXT</button>
+          <button class="btn" id="exportCsvBtn">导出 CSV</button>
+        </div>
+        <div class="section-title">已生成密码</div>
+        <div class="admin-meta" id="adminStats"></div>
+        <div class="admin-list" id="adminList"></div>
+        <button class="btn ghost" id="adminClearBtn" style="margin-top:16px">清空全部密码与次数</button>
+        <p class="disclaimer">提示：密码生成与计次均在服务器完成，Clear 操作不可恢复。上线后请在服务端配置文件中修改管理员密码。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="modal hidden" id="posterModal">
+  <div class="modal-inner">
+    <img id="posterImg" alt="冷门天赋鉴定结果长图">
+    <p>手机端长按图片保存到相册，电脑端可点击下载</p>
+    <div class="modal-actions">
+      <a class="btn" id="downloadPoster" download="冷门天赋鉴定结果.png">下载图片</a>
+      <button class="btn ghost" id="closeModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="reviewModal">
+  <div class="modal-inner">
+    <p class="eyebrow" style="margin-bottom:8px">THANK YOU</p>
+    <h3 style="font-size:18px;margin-bottom:12px">好评有礼</h3>
+    <p style="font-size:14px;line-height:1.8;color:var(--ink-2);margin-bottom:18px">店铺好评后，请联系客服并发送好评截图，即可获得 1 元返现。</p>
+    <button class="btn" id="reviewClose">知道了</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script>
+/* ===== Supabase 配置：把下面两个占位符替换为你的项目信息 ===== */
+var SUPABASE_URL = "https://qfdmfopmbwkpzbrepsxn.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_8rS4oeDL0MP2u-S4mfXrJQ_YpjZaEhu";
+var supa = (window.supabase && window.supabase.createClient)
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {auth:{persistSession:false}})
+  : null;
+
+var currentCode = "";
+var lastResult = null;
+var adminAuthed = false;
+var adminCodes = [];
+
+function api(path, data, onOk, onFail){
+  if(!supa){onFail({msg:"云端服务未配置，请联系管理员"});return;}
+  var name = "", args = {};
+  switch(path){
+    case "/api/redeem":          name = "ctlab_redeem";        args = {p_code:data.code}; break;
+    case "/api/admin/login":     name = "ctlab_admin_login";   args = {p_password:data.password}; break;
+    case "/api/admin/list":      name = "ctlab_admin_list";    args = {p_password:data.password}; break;
+    case "/api/admin/reset":     name = "ctlab_admin_reset";   args = {p_password:data.password, p_code:data.code}; break;
+    case "/api/admin/generate":  name = "ctlab_admin_generate";args = {p_password:data.password, p_count:data.count}; break;
+    case "/api/admin/clear":     name = "ctlab_admin_clear";   args = {p_password:data.password}; break;
+    default: onFail({msg:"未知请求"}); return;
+  }
+  supa.rpc(name, args).then(function(res){
+    if(res.error){onFail({msg:res.error.message || "请求失败，请稍后重试"});return;}
+    var body = res.data;
+    if(body && body.ok){onOk(body);}else{onFail(body || {msg:"请求失败，请稍后重试"});}
+  }).catch(function(){onFail({msg:"网络错误，请检查网络后重试"});});
+}
+
+var DIMS = [
+  {key:"sense",   name:"场景翻译官", color:"#D85A30"},
+  {key:"order",   name:"隐形秩序控", color:"#BA7517"},
+  {key:"radar",   name:"气氛测谎仪", color:"#D4537E"},
+  {key:"rescue",  name:"救场特种兵", color:"#0F6E56"},
+  {key:"image",   name:"脑内造梦厂", color:"#7F77DD"},
+  {key:"archive", name:"人情档案馆", color:"#185FA5"},
+  {key:"question",name:"人间反问机", color:"#993C1D"},
+  {key:"spark",   name:"社交打火机", color:"#639922"}
+];
+
+var QUESTIONS = [
+  {q:"同事在群里发了一段很长很乱的说明，你第一反应是？",options:[
+    {t:"顺手压缩成三行：时间、地点、要我做什么。",d:"sense"},
+    {t:"先看有没有漏掉附件和截止时间，顺手补个序号。",d:"order"},
+    {t:"先判断他是不是有点急，回一句「看到了，我来跟」稳住他。",d:"radar"},
+    {t:"直接私聊问：最晚几点前要？我先处理卡住的那步。",d:"rescue"}
+  ]},
+  {q:"周末突然空出一整天，没有安排，你会？",options:[
+    {t:"先把冰箱和桌面收拾一遍，整个人就开机了。",d:"order"},
+    {t:"先想想最近谁有点低落，约他出来走走。",d:"radar"},
+    {t:"把一直拖着的那件小事立刻办掉，心里就不堵了。",d:"rescue"},
+    {t:"脑子里自动开始放电影：去一个有风的地方。",d:"image"}
+  ]},
+  {q:"家庭群转发了一篇养生文章，你通常？",options:[
+    {t:"先猜是谁转的、是不是想被关心，再决定怎么回。",d:"radar"},
+    {t:"把关键信息挑出来，免得长辈们越看越乱。",d:"rescue"},
+    {t:"脑子里冒出一幅画面：我妈戴着老花镜一条条划重点。",d:"image"},
+    {t:"记住这篇文章是舅舅发的，下次他提起来接得上话。",d:"archive"}
+  ]},
+  {q:"聚会时有人突然说「这菜是不是有点咸」，全场安静，你会？",options:[
+    {t:"立刻接：我来加点醋，正好解腻。把话题带走。",d:"rescue"},
+    {t:"心里冒出一句：这盘菜像在硬撑体面。",d:"image"},
+    {t:"想起上次他说口味淡，顺手把蘸料递过去。",d:"archive"},
+    {t:"心里冒出：咸不咸谁说了算？但先没说出口。",d:"question"}
+  ]},
+  {q:"看到朋友发了一张晚霞照片，你的第一反应是？",options:[
+    {t:"脑子里自动配一句：天把最后一点橘子汽水洒了。",d:"image"},
+    {t:"想起他去年也说想看海，顺手点赞但不评论。",d:"archive"},
+    {t:"想问：为什么大家都在拍天空，而不是拍此刻的心情？",d:"question"},
+    {t:"直接评论：你这滤镜得教我。把天聊活。",d:"spark"}
+  ]},
+  {q:"第一次见客户的助理，十分钟后你需要再找她，你会？",options:[
+    {t:"记住她叫得出全名、桌上放了薄荷糖。",d:"archive"},
+    {t:"先想：她刚才那句「都可以」是真的都可以吗？",d:"question"},
+    {t:"走的时候抛一句：你配色挺好看，回头教我。",d:"spark"},
+    {t:"把刚才混乱的会议内容整理成一句能转述给同事的话。",d:"sense"}
+  ]},
+  {q:"部门会议最后，领导说「大家还有问题吗」，会议室沉默，你会？",options:[
+    {t:"先问：这个目标的优先级，和上周那个冲突吗？",d:"question"},
+    {t:"笑着开口：我先抛个砖，省得大家憋着。",d:"spark"},
+    {t:"把前面讨论的共识复述一遍，让沉默的人有话说。",d:"sense"},
+    {t:"默默把待办按截止日期排好，散会直接发群里。",d:"order"}
+  ]},
+  {q:"地铁上旁边的人一直看手机傻笑，你可能会？",options:[
+    {t:"心里冒出一句：这剧得好看成什么样。差点搭话。",d:"spark"},
+    {t:"把看到的站名和换乘路线瞬间翻译成一句给朋友的消息。",d:"sense"},
+    {t:"顺手把手机里的待办清单重新排了个序。",d:"order"},
+    {t:"先察觉他心情不错，自己也跟着松了口气。",d:"radar"}
+  ]},
+  {q:"你让同事帮忙改个文件，他回了一句「行吧」，你会？",options:[
+    {t:"回：辛苦，重点是第 3 页那张表就行。把范围说死。",d:"sense"},
+    {t:"自己先把文件命名和版本标好，省得来回找。",d:"order"},
+    {t:"听出他可能有点烦，先补一句：不急，你先忙手头的。",d:"radar"},
+    {t:"先自己顶上那部分，别让流程卡在他那里。",d:"rescue"}
+  ]},
+  {q:"外卖备注写了「不要香菜」，送到还是有，你会？",options:[
+    {t:"先拍照留证，再把备注模板存进备忘录下次复制。",d:"order"},
+    {t:"先想骑手可能赶时间，语气先软下来再提。",d:"radar"},
+    {t:"不纠缠，先把香菜挑出来，饭照吃，顺手给个中性评价。",d:"rescue"},
+    {t:"心里冒出：这些香菜像一群不请自来的客人。",d:"image"}
+  ]},
+  {q:"朋友临时取消约定，说「有点累」，你会？",options:[
+    {t:"先回：那就躺着，我不打扰。不追问原因。",d:"radar"},
+    {t:"顺手把原本要出门的东西收好，减少他的愧疚感。",d:"rescue"},
+    {t:"脑子里出现他裹着被子瘫在沙发上的画面。",d:"image"},
+    {t:"记住他这次说累，下次排计划自动留缓冲。",d:"archive"}
+  ]},
+  {q:"群里有人@全体成员催填表，截止还有十分钟，你会？",options:[
+    {t:"立刻填完发链接，顺手提醒还没交的人。",d:"rescue"},
+    {t:"脑海里出现一张表在群里追着人跑的画面。",d:"image"},
+    {t:"想起谁上次总拖，私信他一句：先交了吧。",d:"archive"},
+    {t:"想问：为什么非要十分钟前才发？但先填了再说。",d:"question"}
+  ]},
+  {q:"刷到一条视频，评论区都在玩同一个梗，你会？",options:[
+    {t:"脑子里先把那个梗变成一幅小漫画。",d:"image"},
+    {t:"想起这个梗最早是上个月谁发过的。",d:"archive"},
+    {t:"想问：大家真的觉得好笑，还是怕不合群？",d:"question"},
+    {t:"直接跟一条变体评论，把梗再往前推一步。",d:"spark"}
+  ]},
+  {q:"同事离职前的散伙饭，大家开始回忆过去，你会？",options:[
+    {t:"准确说出他入职那天穿的外套和第一句口头禅。",d:"archive"},
+    {t:"心里想：我们真的了解他，还是只了解工位上的他？",d:"question"},
+    {t:"起头一句：来，每人说一个只有这里知道的事。",d:"spark"},
+    {t:"把大家零碎的回忆串成一段能发群里的总结。",d:"sense"}
+  ]},
+  {q:"看到一个爆款方法论，标题写着「三天见效」，你会？",options:[
+    {t:"先点开看样本量和适用条件，而不是先收藏。",d:"question"},
+    {t:"转发时配一句：我先替你们踩三天。",d:"spark"},
+    {t:"把方法论拆成一句人话：第一步到底干嘛。",d:"sense"},
+    {t:"把它存进「以后可能用」文件夹并打上日期标签。",d:"order"}
+  ]},
+  {q:"新同事第一天来，午饭时有点拘谨，你会？",options:[
+    {t:"先开口：我们这儿点单有隐藏菜单，我给你讲。",d:"spark"},
+    {t:"把部门里谁管什么用一张嘴讲明白。",d:"sense"},
+    {t:"顺手把常用群和文档链接发给他，按优先级排好。",d:"order"},
+    {t:"注意到他一直没夹菜，把离他近的那盘转过去。",d:"radar"}
+  ]},
+  {q:"家里的路由器又断了，全家都在抱怨，你会？",options:[
+    {t:"先说清楚：不是网的问题，是刚才重启了。",d:"sense"},
+    {t:"把光猫、路由器的线重新理一遍并贴标签。",d:"order"},
+    {t:"先安抚：先别急，我两分钟搞定。",d:"radar"},
+    {t:"直接拔插重启，边做边说进度，稳住全场。",d:"rescue"}
+  ]},
+  {q:"月底复盘，你发现一堆小支出记不清了，你会？",options:[
+    {t:"当晚就把截图按类别命名归档，下个月照着来。",d:"order"},
+    {t:"先原谅自己：这个月确实累，不是自控差。",d:"radar"},
+    {t:"立刻补记，能补多少补多少，不让缺口继续滚。",d:"rescue"},
+    {t:"脑子里出现一张账单像漏水的龙头在滴。",d:"image"}
+  ]},
+  {q:"朋友考砸了，嘴上说「没事」，你会？",options:[
+    {t:"听出那句没事里有点硬撑，回：想说就说，我在。",d:"radar"},
+    {t:"不急着分析，先拉他出去走一圈，把情绪过掉。",d:"rescue"},
+    {t:"心里冒出一幅画面：他把卷子折了三折塞进书包。",d:"image"},
+    {t:"记住这次考试名，下次他提起来知道上下文。",d:"archive"}
+  ]},
+  {q:"旅行时民宿和照片差很多，同行的人有点崩，你会？",options:[
+    {t:"先找最小可解的那点：换房间或加床单，先让大家睡下。",d:"rescue"},
+    {t:"心里冒出：照片是精修，现实是素颜。",d:"image"},
+    {t:"记住这家店名，以后帮朋友避雷。",d:"archive"},
+    {t:"想问：我们是不是被评分骗了？但先解决今晚。",d:"question"}
+  ]},
+  {q:"团队合照，大家喊「茄子」却都没笑开，你会？",options:[
+    {t:"脑子里已经想好：下次应该喊一句更好玩的了。",d:"image"},
+    {t:"记得上次谁站 C 位、谁总被挡住。",d:"archive"},
+    {t:"想问：合照到底是为了记录，还是为了发圈？",d:"question"},
+    {t:"喊一句：三号位那位，笑一下，我们等你。",d:"spark"}
+  ]},
+  {q:"你去理发，Tony 问「想剪什么样」，你其实说不清，你会？",options:[
+    {t:"说出上次剪得最满意的那个时间和发型师名字。",d:"archive"},
+    {t:"先问：我脸型和发质适合什么？把问题抛回去。",d:"question"},
+    {t:"笑着说：你看着办，但别让我像刚睡醒。",d:"spark"},
+    {t:"把模糊感觉翻译成：两侧收一点，上面留两指。",d:"sense"}
+  ]},
+  {q:"抢票页面显示「仅剩 1 张」，你会？",options:[
+    {t:"先想：是真的只剩一张，还是制造紧迫感？",d:"question"},
+    {t:"把链接甩给朋友：一起抢，抢不到就当运动。",d:"spark"},
+    {t:"快速把车次、时间、备选方案说成一句话。",d:"sense"},
+    {t:"提前填好乘客信息，把备选车次排成列表。",d:"order"}
+  ]},
+  {q:"深夜群里突然有人发了一句「在吗」，你会？",options:[
+    {t:"回一句：在的，先说事，不收夜宵费。",d:"spark"},
+    {t:"根据上下文猜他大概要问什么，先给个方向。",d:"sense"},
+    {t:"把手机调静音，第二天早上再处理。",d:"order"},
+    {t:"先感到一丝心跳加速，判断是不是坏消息。",d:"radar"}
+  ]},
+  {q:"你给人指路，对方越听越迷糊，你会？",options:[
+    {t:"换成地标说法：看见那家奶茶店右转。",d:"sense"},
+    {t:"打开地图，把路线截成三张图按顺序发。",d:"order"},
+    {t:"察觉他不好意思再问，主动说我慢点讲。",d:"radar"},
+    {t:"干脆说：跟我走两分钟。直接带到路口。",d:"rescue"}
+  ]},
+  {q:"冰箱里剩了一堆半成品菜，你打算？",options:[
+    {t:"按保质期贴便签，今晚先吃最紧急的。",d:"order"},
+    {t:"先问室友有没有忌口，别好心办坏事。",d:"radar"},
+    {t:"所有剩菜进一个锅，做成一锅乱炖，解决问题。",d:"rescue"},
+    {t:"脑子里出现它们开会的画面：冻饺子先发言。",d:"image"}
+  ]},
+  {q:"对方回消息越来越慢，你有点在意，你会？",options:[
+    {t:"先分辨：是忙、是累了，还是在疏远。",d:"radar"},
+    {t:"不追问，先把自己的事安排满，不让等待卡住一天。",d:"rescue"},
+    {t:"脑子里出现对话框像一扇慢慢关上的门。",d:"image"},
+    {t:"翻聊天记录，找最近一次他状态不对的时间点。",d:"archive"}
+  ]},
+  {q:"会议投屏死活连不上，所有人看着你，你会？",options:[
+    {t:"先换线、再换端口，边试边报进度，稳住场面。",d:"rescue"},
+    {t:"心里冒出：这台投影仪在考验我的耐心。",d:"image"},
+    {t:"记得上次是哪根线好用，直接去拿。",d:"archive"},
+    {t:"想问：为什么每次都临时才试？但先解决眼前。",d:"question"}
+  ]},
+  {q:"朋友圈有人发了九宫格自拍，你会？",options:[
+    {t:"先注意到配色和构图，像在看一张小海报。",d:"image"},
+    {t:"记得她上次发的是雨天的窗台。",d:"archive"},
+    {t:"想问：发九张是喜欢，还是凑齐九宫格？",d:"question"},
+    {t:"评论一句：第三张最有故事，讲讲。",d:"spark"}
+  ]},
+  {q:"长辈问「你一个月挣多少」，你不想答，你会？",options:[
+    {t:"记得他去年也问过，当时用同样方法绕开了。",d:"archive"},
+    {t:"先想：他是关心，还是比较？据此决定答多少。",d:"question"},
+    {t:"笑着说：够花，但不够给您红包厚度，得努力。",d:"spark"},
+    {t:"把问题翻译成：您是担心我过得好不好吧？放心。",d:"sense"}
+  ]},
+  {q:"群里有人转发「不转不是中国人」式链接，你会？",options:[
+    {t:"先看来源和证据，再决定要不要点开。",d:"question"},
+    {t:"回一句：我先看一眼，别让咱群背锅。",d:"spark"},
+    {t:"把谣言要点拆成一句人话发群里，止住扩散。",d:"sense"},
+    {t:"顺手点举报，并把群公告更新一条防骗提醒。",d:"order"}
+  ]},
+  {q:"一天结束，躺在床上回想今天，你最常出现的是？",options:[
+    {t:"想起某句话把气氛点亮，自己有点小得意。",d:"spark"},
+    {t:"把今天混乱的思绪整理成一句能发日记的话。",d:"sense"},
+    {t:"在脑子里给明天排好顺序，然后才安心。",d:"order"},
+    {t:"回看自己哪个瞬间情绪不对，想下次怎么接住。",d:"radar"}
+  ]}
+];
+
+var RESULTS = {
+  sense:{
+    name:"人形翻译机",
+    tag:"别人说的是一团雾，你一开口就散开。",
+    others:"你就是话多、爱总结",
+    actually:"你做的是把信息从「情绪流」压成「可执行指令」，这属于解释性语言能力。",
+    principleTitle:"解释性语言 + 叙事加工",
+    principleText:"加德纳多元智能中的语言智能，不只是会说，更包括把复杂信息重新编码。心理学中的叙事加工研究也发现，把混乱经历组织成有因果的故事，能降低听众的焦虑和认知负荷。你不是话多，你是在替大家省脑子。",
+    usage:["开会时主动做「最后一句总结」，存在感比长篇发言更稳。","写周报先写结论三行，再补细节，别人更容易记得住。","争执时先把对方的话复述一遍再回应，冲突常常降级。"],
+    blindspot:"你太擅长替别人整理，容易不知不觉把别人的责任也扛过来。",
+    trigger:"需要把混乱变清楚时"
+  },
+  order:{
+    name:"隐形秩序控",
+    tag:"你不是爱管人，你只是看不下去东西没有位置。",
+    others:"你有点强迫症吧",
+    actually:"这更接近尽责性中的「有序性」：用外部结构降低大脑的认知负荷。",
+    principleTitle:"认知负荷理论 + 自我调节",
+    principleText:"大五人格的尽责性包含有序性与自我调节；VIA 性格优势里也有「自我调节」。认知负荷理论指出，当环境可预测，大脑能把资源留给真正需要判断的事，而不是花在「东西在哪」上。你的整理不是洁癖，是节能。",
+    usage:["把常用信息做成模板，重复决策一次只做一次。","旅行只排三个关键时间点，其余留白，秩序感不牺牲弹性。","帮团队建一个命名规则，比反复催交更有效。"],
+    blindspot:"当计划被打乱，你的不适感会比别人更强烈；提前准备一个「乱一点也没事」的备选方案。",
+    trigger:"系统开始失控时"
+  },
+  radar:{
+    name:"气氛测谎仪",
+    tag:"群里安静三秒，你已经开始替所有人尴尬。",
+    others:"你想太多",
+    actually:"你拥有较高的情绪粒度：能把「不舒服」细分成尴尬、委屈、失望等不同状态。",
+    principleTitle:"情绪粒度 emotional granularity",
+    principleText:"情绪智力研究把情绪知觉放在核心位置；情绪粒度理论进一步指出，能精细区分情绪的人，更不容易被情绪淹没，也更少用笼统的「烦」来替代真实感受。你读到的不是戏多，是别人没说出口的那半句。",
+    usage:["先说情绪再说事：「我猜你有点累，要不改天？」比追问原因更有效。","群里冷场时抛一个低风险问题，比硬聊天气更容易接住。","把「我有点不舒服」换成更细的词，对方更容易帮你。"],
+    blindspot:"你读得太准，有时会替别人承担他们本该自己表达的情绪。",
+    trigger:"气氛和话语不一致时"
+  },
+  rescue:{
+    name:"救场特种兵",
+    tag:"计划越乱，你越冷静；别人看到事故，你看到入口。",
+    others:"你就是爱操心",
+    actually:"这是实践智力：在信息不完整、规则失效时，找到能立刻执行的行动。",
+    principleTitle:"实践智力 + 认知灵活性",
+    principleText:"斯滕伯格的成功智力理论把「实践智力」列为应对真实情境的关键能力；认知灵活性研究也表明，能在规则切换时快速改策略的人，在突发任务中表现更稳。你不是爱操心，你是能在混乱里找到最小可解单元。",
+    usage:["先找「最小可解单元」：不是解决全部，而是先让局面继续往前走。","边做边报进度，比闷头搞定更能降低周围人的焦虑。","事后写一条「下次怎么防」，把救场变成系统。"],
+    blindspot:"你太习惯救火，容易让别人觉得「反正有你」；记得把问题还给责任人。",
+    trigger:"事情突然失控时"
+  },
+  image:{
+    name:"脑内造梦厂",
+    tag:"你说不出「难过」，但你画得出那场雨。",
+    others:"你就是文艺、戏多",
+    actually:"这是视觉空间智能与心理意象能力：用图像承载语言装不下的信息。",
+    principleTitle:"心理意象 mental imagery",
+    principleText:"加德纳多元智能中的视觉空间智能，不只是认路，还包括用图像思考和表达。认知心理学发现，心理意象激活的脑区与实际观看高度重叠，所以「脑内画面」能比抽象词更快传递感受。你不是戏多，你是翻译器换了介质。",
+    usage:["给方案配一张图，比多写三页字更容易被记住。","情绪说不清时先画或找一张图，沟通会顺很多。","把比喻存进备忘录，它们是你的原创表达库。"],
+    blindspot:"画面感强的人容易在细节里停留太久；记得给「完成」设一个截止点。",
+    trigger:"抽象感受需要表达时"
+  },
+  archive:{
+    name:"人情档案馆",
+    tag:"你不记得热搜，但你记得谁不吃香菜。",
+    others:"你记性真好",
+    actually:"这更接近情节记忆与社会脚本：你记得的不是数据，是人和场景的绑定关系。",
+    principleTitle:"情节记忆 + 社会智力",
+    principleText:"VIA 性格优势中的「社会智力」包含对人际信息的敏感捕捉；情节记忆负责把事件与时间、地点、人物绑定。两者结合，让你能在下次见面时自然接上之前的话题。你的记忆力不用在热搜上，是用在人身上。",
+    usage:["记住一次偏好，比记住十次寒暄更能建立信任。","把重要的人的「小禁忌」记在手机备忘录，关键时刻很加分。","别把归档变成负担：只记有温度的细节，不记无关的流水账。"],
+    blindspot:"你太会记细节，有时会放大别人无意的一句话；给记忆加一条「可能是随口说说」的注脚。",
+    trigger:"再次见到某个人时"
+  },
+  question:{
+    name:"人间反问机",
+    tag:"大家都点头的时候，你脑子里亮起的是「等等」。",
+    others:"你就是爱抬杠",
+    actually:"这是认知反思与批判性思维：在自动化判断前，插入一次有意识的检查。",
+    principleTitle:"认知反思 cognitive reflection",
+    principleText:"批判性思维研究强调解释、分析与评价；认知反思测验则测量一个人能否抑制直觉答案、启动分析加工。你的「等等」，本质是把快思考切成慢思考。前提是你问的是依据，而不是为了赢。",
+    usage:["先问「适用条件是什么」，比直接否定更容易被接受。","把反问放在最后 10%：先认同，再提一个关键问题。","记下每次「等等」之后被验证的情况，这会成为你的判断依据。"],
+    blindspot:"反问太密会让人疲惫；把问题收敛到一个最关键的，杀伤力反而更大。",
+    trigger:"共识来得过快时"
+  },
+  spark:{
+    name:"社交打火机",
+    tag:"你一进场，空气先松了一口气。",
+    others:"你就是外向",
+    actually:"外向只是入口，真正起作用的是幽默与社交促进：你降低的是别人的表达门槛。",
+    principleTitle:"幽默的亲和功能 + 社会促进",
+    principleText:"大五人格的外向性包含热情与社交性；VIA 性格优势中的「幽默」常被用来缓解紧张、拉近关系。社会心理学中的社会促进也说明，一个轻松的启动者能让群体更快进入互动状态。你点的不是话，是场。",
+    usage:["先抛一个低风险问题，比自我介绍更容易让人开口。","记住对方回你的那句话，下一轮接住它，比换新话题更有效。","别一直当点火的人，偶尔把话筒递出去，关系才对等。"],
+    blindspot:"你习惯照顾气氛，容易忽略自己其实也想安静一会儿。",
+    trigger:"场面开始尴尬时"
+  }
+};
+
+var answers = new Array(QUESTIONS.length).fill(null);
+var current = 0;
+var el = function(id){return document.getElementById(id);};
+
+function show(id){
+  ["gate","quiz","result","admin"].forEach(function(s){el(s).classList.add("hidden");});
+  el(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  el("progressText").textContent = (current+1) + " / " + QUESTIONS.length;
+  el("progressFill").style.width = ((current+1)/QUESTIONS.length*100) + "%";
+  el("qNum").textContent = "第 " + String(current+1).padStart(2,"0") + " 题";
+  el("qText").textContent = q.q;
+  var box = el("options");
+  box.innerHTML = "";
+  q.options.forEach(function(o,i){
+    var b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = String.fromCharCode(65+i) + "．" + o.t;
+    b.onclick = function(){
+      answers[current] = i;
+      if(current < QUESTIONS.length-1){
+        current++;
+        renderQuestion();
+      }else{
+        showResult();
+      }
+    };
+    box.appendChild(b);
+  });
+  el("backBtn").style.visibility = current === 0 ? "hidden" : "visible";
+}
+
+function computeScores(){
+  var counts = {};
+  var scores = {};
+  DIMS.forEach(function(d){counts[d.key]=0;scores[d.key]=0;});
+  QUESTIONS.forEach(function(q,qi){
+    q.options.forEach(function(o){counts[o.d]++;});
+    var pick = answers[qi];
+    if(pick !== null && q.options[pick]) scores[q.options[pick].d] += 1;
+  });
+  var pct = {};
+  DIMS.forEach(function(d){pct[d.key] = Math.round(scores[d.key]/counts[d.key]*100);});
+  return pct;
+}
+
+function dimObj(key){
+  return DIMS.filter(function(d){return d.key===key;})[0];
+}
+
+function encodeResult(data){
+  var json = JSON.stringify({k:data.k,s:data.s});
+  return btoa(unescape(encodeURIComponent(json))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeResult(str){
+  try{
+    var b64 = String(str).replace(/-/g,"+").replace(/_/g,"/");
+    while(b64.length % 4){b64 += "=";}
+    var obj = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    if(!obj || !obj.k || !obj.s || !RESULTS[obj.k]) return null;
+    return obj;
+  }catch(e){return null;}
+}
+function shareLink(){
+  if(!lastResult) return location.href.split("?")[0];
+  return location.href.split("?")[0].split("#")[0] + "?r=" + encodeResult(lastResult);
+}
+
+function showResult(){
+  var pct = computeScores();
+  var sorted = DIMS.slice().sort(function(a,b){return pct[b.key]-pct[a.key];});
+  lastResult = {k:sorted[0].key,s:pct};
+  renderResult(lastResult);
+}
+
+function renderResult(data){
+  var pct = data.s;
+  var sorted = DIMS.slice().sort(function(a,b){return pct[b.key]-pct[a.key];});
+  var first = dimObj(data.k) || sorted[0];
+  var second = sorted.filter(function(d){return d.key !== first.key;})[0] || sorted[1];
+  var r = RESULTS[first.key];
+
+  el("rName").textContent = r.name;
+  el("rTag").textContent = r.tag;
+  el("densityVal").textContent = pct[first.key] + "%";
+  setTimeout(function(){el("densityFill").style.width = pct[first.key] + "%";},80);
+
+  if(pct[first.key] - pct[second.key] <= 6){
+    el("dualBox").classList.remove("hidden");
+    el("dualBox").textContent = "双核天赋：你同时是【" + r.name + "】和【" + RESULTS[second.key].name + "】。当" + RESULTS[second.key].trigger + "，第二天赋会被自动调用。";
+  }else{
+    el("dualBox").classList.add("hidden");
+  }
+
+  var bars = el("bars");
+  bars.innerHTML = "";
+  sorted.forEach(function(d){
+    var row = document.createElement("div");
+    row.className = "bar-row";
+    row.innerHTML = '<span class="bar-label">'+d.name+'</span><span class="bar-track"><span class="bar-fill" style="background:'+d.color+'"></span></span><span class="bar-val">'+pct[d.key]+'%</span>';
+    bars.appendChild(row);
+    setTimeout(function(){row.querySelector(".bar-fill").style.width = pct[d.key] + "%";},80);
+  });
+
+  el("rOthers").textContent = r.others;
+  el("rActually").textContent = r.actually;
+  el("rPrincipleTitle").textContent = r.principleTitle;
+  el("rPrincipleText").textContent = r.principleText;
+
+  var usage = el("rUsage");
+  usage.innerHTML = "";
+  r.usage.forEach(function(t){
+    var li = document.createElement("li");
+    li.textContent = t;
+    usage.appendChild(li);
+  });
+
+  el("rBlindspot").textContent = r.blindspot;
+  el("shareText").textContent = "我测出来是【" + r.name + "】。" + r.tag + "据说这是因为" + r.principleTitle + "。来测测你的冷门天赋 →";
+
+  show("result");
+}
+
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function wrapText(ctx,text,x,y,maxWidth,lineHeight,maxLines){
+  var chars = Array.from(text);
+  var lines = [], line = "";
+  chars.forEach(function(ch){
+    if(ch === "\n"){lines.push(line);line="";return;}
+    var test = line + ch;
+    if(ctx.measureText(test).width > maxWidth && line){lines.push(line);line=ch;}else{line=test;}
+  });
+  if(line) lines.push(line);
+  if(maxLines && lines.length > maxLines){
+    lines = lines.slice(0,maxLines);
+    var last = lines[maxLines-1];
+    lines[maxLines-1] = last.slice(0,Math.max(0,last.length-1)) + "…";
+  }
+  lines.forEach(function(l,i){ctx.fillText(l,x,y+i*lineHeight);});
+  return y + lines.length*lineHeight;
+}
+
+function buildPoster(){
+  var pct = lastResult ? lastResult.s : computeScores();
+  var sorted = DIMS.slice().sort(function(a,b){return pct[b.key]-pct[a.key];});
+  var first = lastResult ? (dimObj(lastResult.k) || sorted[0]) : sorted[0];
+  var second = sorted.filter(function(d){return d.key !== first.key;})[0] || sorted[1];
+  var r = RESULTS[first.key];
+
+  var c = document.createElement("canvas");
+  c.width = 750; c.height = 1440;
+  var x = c.getContext("2d");
+  var F = '"PingFang SC","Microsoft YaHei",sans-serif';
+
+  x.fillStyle = "#FFF8F3"; x.fillRect(0,0,750,1440);
+  x.fillStyle = "#D85A30"; x.fillRect(0,0,750,12);
+
+  x.font = '500 22px '+F; x.fillStyle = "#D85A30";
+  x.fillText("冷门天赋鉴定所  /  COLD TALENT LAB",56,72);
+
+  x.font = '500 60px '+F; x.fillStyle = "#2B2320";
+  x.fillText(r.name,56,146);
+
+  x.font = '400 24px '+F; x.fillStyle = "#6B5B53";
+  wrapText(x,r.tag,56,196,638,34,2);
+
+  x.strokeStyle = "#EADFD8"; x.lineWidth = 1;
+  x.beginPath(); x.moveTo(56,258); x.lineTo(694,258); x.stroke();
+
+  x.font = '400 20px '+F; x.fillStyle = "#9B8A80";
+  x.fillText("天赋浓度",56,304);
+  x.font = '500 44px '+F; x.fillStyle = "#D85A30";
+  x.textAlign = "right"; x.fillText(pct[first.key]+"%",694,308); x.textAlign = "left";
+  x.fillStyle = "#F1E8E2"; roundRect(x,56,326,638,12,6); x.fill();
+  x.fillStyle = "#D85A30"; roundRect(x,56,326,638*pct[first.key]/100,12,6); x.fill();
+
+  x.font = '500 20px '+F; x.fillStyle = "#9B8A80";
+  x.fillText("三项主要维度",56,392);
+  sorted.slice(0,3).forEach(function(d,i){
+    var yy = 436 + i*58;
+    x.font = '400 20px '+F; x.fillStyle = "#2B2320"; x.fillText(d.name,56,yy+7);
+    x.fillStyle = "#F1E8E2"; roundRect(x,170,yy-5,450,12,6); x.fill();
+    x.fillStyle = d.color; roundRect(x,170,yy-5,450*pct[d.key]/100,12,6); x.fill();
+    x.font = '400 18px '+F; x.fillStyle = "#9B8A80"; x.textAlign="right";
+    x.fillText(pct[d.key]+"%",694,yy+7); x.textAlign="left";
+  });
+
+  if(pct[first.key]-pct[second.key] <= 6){
+    x.fillStyle = "#E1F5EE"; roundRect(x,56,616,638,54,12); x.fill();
+    x.font = '400 18px '+F; x.fillStyle = "#0F6E56";
+    wrapText(x,"双核天赋：" + r.name + " × " + RESULTS[second.key].name,72,650,606,24,2);
+  }
+
+  var cmpY = pct[first.key]-pct[second.key] <= 6 ? 700 : 636;
+  x.fillStyle="#FFFFFF"; roundRect(x,56,cmpY,310,132,12); x.fill(); x.strokeStyle="#EADFD8"; x.stroke();
+  x.font='400 17px '+F; x.fillStyle="#9B8A80"; x.fillText("别人以为",76,cmpY+32);
+  x.font='400 19px '+F; x.fillStyle="#2B2320"; wrapText(x,r.others,76,cmpY+66,270,26,3);
+  x.fillStyle="#FFFFFF"; roundRect(x,384,cmpY,310,132,12); x.fill(); x.stroke();
+  x.font='400 17px '+F; x.fillStyle="#9B8A80"; x.fillText("其实你是",404,cmpY+32);
+  x.font='400 19px '+F; x.fillStyle="#2B2320"; wrapText(x,r.actually,404,cmpY+66,270,26,3);
+
+  var pY = cmpY + 158;
+  x.font='500 19px '+F; x.fillStyle="#D85A30"; x.fillText("原理小卡片 · "+r.principleTitle,56,pY);
+  x.fillStyle="#FFF1EA"; roundRect(x,56,pY+16,638,150,12); x.fill();
+  x.strokeStyle="#F3D4C7"; x.stroke();
+  x.font='400 18px '+F; x.fillStyle="#6B5B53";
+  wrapText(x,r.principleText,76,pY+48,598,28,4);
+
+  var uY = pY + 192;
+  x.font='500 19px '+F; x.fillStyle="#9B8A80"; x.fillText("把冷门天赋用起来",56,uY);
+  x.font='400 18px '+F; x.fillStyle="#2B2320";
+  r.usage.forEach(function(t,i){
+    x.fillStyle="#D85A30"; x.beginPath(); x.arc(64,uY+38+i*36,4,0,Math.PI*2); x.fill();
+    x.fillStyle="#2B2320"; wrapText(x,t,80,uY+44+i*36,610,24,1);
+  });
+
+  x.font='400 16px '+F; x.fillStyle="#9B8A80";
+  wrapText(x,"隐藏短板：" + r.blindspot,56,1350,638,24,2);
+
+  x.font='400 15px '+F; x.fillStyle="#B4A79F";
+  x.fillText("趣味自我探索工具 · 非心理诊断 · 结果由预设文案按得分拼装",56,1408);
+
+  return c.toDataURL("image/png");
+}
+
+function toast(msg){
+  var t = el("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},1800);
+}
+
+function copyText(text, okMsg, failMsg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast(okMsg);}).catch(function(){fallbackCopy(text,okMsg,failMsg);});
+  }else{fallbackCopy(text,okMsg,failMsg);}
+}
+function fallbackCopy(text, okMsg, failMsg){
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try{document.execCommand("copy");toast(okMsg);}catch(e){toast(failMsg || "复制失败，请长按手动复制");}
+  document.body.removeChild(ta);
+}
+
+function gateError(msg){
+  var e = el("gateError");
+  e.textContent = msg;
+  e.classList.remove("hidden");
+}
+function clearGateError(){el("gateError").classList.add("hidden");}
+
+function beginQuiz(){
+  if(!currentCode){show("gate");return;}
+  api("/api/redeem",{code:currentCode},function(){
+    current = 0;
+    answers.fill(null);
+    renderQuestion();
+    show("quiz");
+  },function(d){
+    currentCode = "";
+    show("gate");
+    gateError(d.msg || "该密码的 3 次机会已用完，请更换新密码。");
+  });
+}
+
+function refreshAdmin(){
+  api("/api/admin/list",{password:el("adminPass").value},function(d){
+    adminCodes = d.codes || [];
+    renderAdminList();
+  },function(d){toast(d.msg || "获取密码列表失败");});
+}
+
+function renderAdminList(){
+  var list = el("adminList");
+  list.innerHTML = "";
+  var usedCount = 0;
+  adminCodes.forEach(function(i){if((i.used || 0) > 0) usedCount++;});
+  el("adminStats").textContent = "共 " + adminCodes.length + " 个密码，其中 " + usedCount + " 个已被使用";
+  if(!adminCodes.length){
+    list.innerHTML = '<div class="admin-meta" style="padding:14px 0">尚未生成密码，请先点击上方按钮批量生成。</div>';
+    return;
+  }
+  adminCodes.forEach(function(item){
+    var used = item.used || 0;
+    var left = item.remaining || 0;
+    var row = document.createElement("div");
+    row.className = "admin-item";
+    var info = document.createElement("span");
+    info.innerHTML = '<span class="admin-code">' + item.code + '</span> <span class="admin-meta">已用 ' + used + ' · 剩 ' + left + '</span>';
+    var btn = document.createElement("button");
+    btn.className = "admin-mini";
+    btn.textContent = "重置";
+    btn.onclick = function(){
+      api("/api/admin/reset",{password:el("adminPass").value,code:item.code},function(){
+        refreshAdmin();
+        toast("已重置该密码次数");
+      },function(d){toast(d.msg || "重置失败");});
+    };
+    row.appendChild(info);
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+function downloadText(content, name, mime){
+  var blob = new Blob(["\ufeff" + content], {type:mime + ";charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+
+function exportCodes(kind){
+  if(!adminCodes.length){toast("请先生成密码");return;}
+  var content;
+  if(kind === "csv"){
+    content = "密码,已使用次数,剩余次数\n" + adminCodes.map(function(i){
+      return i.code + "," + (i.used || 0) + "," + (i.remaining || 0);
+    }).join("\n");
+    downloadText(content, "冷门天赋密码清单.csv", "text/csv");
+  }else{
+    content = adminCodes.map(function(i){
+      return i.code + "  已用" + (i.used || 0) + "  剩" + (i.remaining || 0);
+    }).join("\n");
+    downloadText(content, "冷门天赋密码清单.txt", "text/plain");
+  }
+}
+
+function generateCodes(n){
+  api("/api/admin/generate",{password:el("adminPass").value,count:n},function(){
+    refreshAdmin();
+    toast("已生成 " + n + " 个密码");
+  },function(d){toast(d.msg || "生成失败");});
+}
+
+el("unlockBtn").onclick = function(){
+  clearGateError();
+  var code = el("codeInput").value.trim().toUpperCase();
+  if(!/^CT-[A-HJ-NP-Z2-9]{8}-[A-Z0-9]{4}$/.test(code)){gateError("密码格式不正确，请检查后重新输入。");return;}
+  var btn = el("unlockBtn");
+  btn.disabled = true;
+  btn.textContent = "验证中…";
+  api("/api/redeem",{code:code},function(){
+    btn.disabled = false;
+    btn.textContent = "开始测试";
+    currentCode = code;
+    current = 0;
+    answers.fill(null);
+    renderQuestion();
+    show("quiz");
+  },function(d){
+    btn.disabled = false;
+    btn.textContent = "开始测试";
+    gateError(d.msg || "验证失败，请检查密码后重试。");
+  });
+};
+el("codeInput").addEventListener("keydown", function(e){if(e.key === "Enter") el("unlockBtn").click();});
+el("backBtn").onclick = function(){if(current>0){current--;renderQuestion();}};
+el("restartBtn").onclick = function(){clearGateError();beginQuiz();};
+el("posterBtn").onclick = function(){
+  var src = buildPoster();
+  el("posterImg").src = src;
+  el("downloadPoster").href = src;
+  el("posterModal").classList.remove("hidden");
+};
+el("closeModal").onclick = function(){el("posterModal").classList.add("hidden");};
+el("posterModal").onclick = function(e){if(e.target === el("posterModal")) el("posterModal").classList.add("hidden");};
+el("reviewBtn").onclick = function(){el("reviewModal").classList.remove("hidden");};
+el("reviewClose").onclick = function(){el("reviewModal").classList.add("hidden");};
+el("reviewModal").onclick = function(e){if(e.target === el("reviewModal")) el("reviewModal").classList.add("hidden");};
+el("copyBtn").onclick = function(){
+  copyText(el("shareText").textContent, "文案已复制", "复制失败，请长按文案手动复制");
+};
+el("copyLinkBtn").onclick = function(){
+  copyText(shareLink(), "结果链接已复制", "复制失败，请手动复制地址栏链接");
+};
+
+el("adminLoginBtn").onclick = function(){
+  api("/api/admin/login",{password:el("adminPass").value},function(){
+    adminAuthed = true;
+    el("adminPanel").classList.remove("hidden");
+    refreshAdmin();
+  },function(d){toast(d.msg || "管理员密码错误");});
+};
+document.querySelectorAll("[data-gen]").forEach(function(b){
+  b.onclick = function(){generateCodes(parseInt(b.getAttribute("data-gen"),10));};
+});
+el("exportTxtBtn").onclick = function(){exportCodes("txt");};
+el("exportCsvBtn").onclick = function(){exportCodes("csv");};
+el("adminClearBtn").onclick = function(){
+  if(confirm("确定清空全部已生成密码及使用次数？此操作不可恢复。")){
+    api("/api/admin/clear",{password:el("adminPass").value},function(){
+      adminCodes = [];
+      renderAdminList();
+      toast("已清空全部密码与次数");
+    },function(d){toast(d.msg || "清空失败");});
+  }
+};
+
+function init(){
+  var params = new URLSearchParams(location.search);
+  if(params.get("admin") === "1"){show("admin");return;}
+  var shared = params.get("r");
+  if(shared){
+    var data = decodeResult(shared);
+    if(data){lastResult = data;renderResult(data);return;}
+  }
+  show("gate");
+}
+init();
+</script>
+</body>
+</html>
