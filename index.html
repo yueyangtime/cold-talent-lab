@@ -132,7 +132,7 @@ details .detail-body{margin-top:14px}
       <input class="input" id="codeInput" placeholder="请输入测试密码，如 CT-ABCD1234-WXYZ" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <div class="error hidden" id="gateError"></div>
       <button class="btn" id="unlockBtn" style="margin-top:12px">开始测试</button>
-      <p class="hint" id="gateUsage">每个密码可完成 3 次测评，次数在本机记录。</p>
+      <p class="hint" id="gateUsage">每个密码可在任意设备完成 3 次测评，使用次数由服务器统一记录。</p>
       <details>
         <summary>这个测试依据什么？先看清楚再测</summary>
         <div class="detail-body">
@@ -219,7 +219,7 @@ details .detail-body{margin-top:14px}
     <div class="card">
       <p class="eyebrow">ADMIN CONSOLE</p>
       <h2>密码管理后台</h2>
-      <p>批量生成密码并导出，发给购买用户即可。密码格式可离线校验，使用次数在本机记录。</p>
+      <p>批量生成密码并导出，发给购买用户即可。密码由 Supabase 云端校验，使用次数由服务器统一记录，可跨设备限制。</p>
       <input class="input" id="adminPass" type="password" placeholder="请输入管理员密码" autocomplete="off">
       <button class="btn" id="adminLoginBtn" style="margin-top:12px">进入管理</button>
       <div id="adminPanel" class="hidden">
